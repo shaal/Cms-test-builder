@@ -11,11 +11,11 @@
   },
   "dependencies": {
     "@builder.io/sdk": "^2.2.9",
-    "astro": "^4.16.18",
+    "astro": "^5.16.0",
     "lit": "^3.2.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.5",
     "@astrojs/lit": "^4.3.0",
     "typescript": "^5.7.2"
   }
