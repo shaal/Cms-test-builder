@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../components/hero-component';
+import '../components/video-player';
+import { getBuilderContent } from '../lib/builder';
+
+const builderContent = await getBuilderContent('page', Astro.url.href);
+---
+
+<BaseLayout title="Home - Astro + Builder.io + Lit">
+  <div class="page-content">
+    {
+      builderContent ? (
+        <div set:html={builderContent.html} />
+      ) : (
+        <>
+          <hero-component
+            client:load
+            title="Welcome to Astro + Builder.io"
+            subtitle="Build amazing experiences with modern web technologies"
+            buttonText="Learn More"
+            buttonLink="#demo"
+          />
+
+          <section class="content-section" id="demo">
+            <div class="container">
+              <h2>Featured Video</h2>
+              <video-player
+                client:load
+                videoUrl="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                posterUrl="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217"
+                title="Big Buck Bunny - Demo Video"
+                controls={true}
+              />
+            </div>
+          </section>
+
+          <section class="content-section alt">
+            <div class="container">
+              <h2>Built with Modern Technology</h2>
+              <div class="features">
+                <div class="feature">
+                  <h3>🚀 Astro</h3>
+                  <p>Lightning-fast static site generator with modern architecture</p>
+                </div>
+                <div class="feature">
+                  <h3>🎨 Builder.io</h3>
+                  <p>Visual CMS for managing content without code changes</p>
+                </div>
+                <div class="feature">
+                  <h3>⚡ Lit 3</h3>
+                  <p>Simple, fast web components with reactive properties</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page-content {
+    width: 100%;
+  }
+
+  .content-section {
+    padding: 4rem 2rem;
+  }
+
+  .content-section.alt {
+    background: #f8f9fa;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #333;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .feature {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .feature h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #667eea;
+  }
+
+  .feature p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .content-section {
+      padding: 3rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    .features {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

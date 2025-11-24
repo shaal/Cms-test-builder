@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../components/hero-component';
+import '../components/video-player';
+import { getBuilderContent } from '../lib/builder';
+
+const builderContent = await getBuilderContent('page', Astro.url.href);
+---
+
+<BaseLayout title="Page 2 - Astro + Builder.io + Lit" description="Second landing page demonstrating Builder.io integration">
+  <div class="page-content">
+    {
+      builderContent ? (
+        <div set:html={builderContent.html} />
+      ) : (
+        <>
+          <hero-component
+            client:load
+            title="Discover More Features"
+            subtitle="Explore the power of visual content management with Builder.io"
+            buttonText="Get Started"
+            buttonLink="#features"
+          />
+
+          <section class="content-section">
+            <div class="container">
+              <h2>Visual Content Management</h2>
+              <p class="intro-text">
+                With Builder.io's visual editor, you can customize these components
+                without touching code. Simply connect your Builder.io account and
+                start editing!
+              </p>
+
+              <div class="steps">
+                <div class="step">
+                  <div class="step-number">1</div>
+                  <h3>Connect Builder.io</h3>
+                  <p>Add your Builder.io API key to the .env file</p>
+                </div>
+                <div class="step">
+                  <div class="step-number">2</div>
+                  <h3>Create Content</h3>
+                  <p>Use the visual editor to add and customize components</p>
+                </div>
+                <div class="step">
+                  <div class="step-number">3</div>
+                  <h3>Publish</h3>
+                  <p>Changes go live instantly without redeploying</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-section alt" id="features">
+            <div class="container">
+              <h2>Demo Video Player</h2>
+              <video-player
+                client:load
+                videoUrl="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                posterUrl="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Elephants_Dream_s5_proog.jpg/1200px-Elephants_Dream_s5_proog.jpg"
+                title="Elephant's Dream - Another Demo"
+                controls={true}
+              />
+            </div>
+          </section>
+
+          <section class="content-section cta">
+            <div class="container">
+              <h2>Ready to Build?</h2>
+              <p class="cta-text">
+                Start creating amazing experiences with Astro, Builder.io, and Lit
+              </p>
+              <a href="/" class="cta-button">Back to Home</a>
+            </div>
+          </section>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .page-content {
+    width: 100%;
+  }
+
+  .content-section {
+    padding: 4rem 2rem;
+  }
+
+  .content-section.alt {
+    background: #f8f9fa;
+  }
+
+  .content-section.cta {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #333;
+  }
+
+  .cta h2 {
+    color: white;
+  }
+
+  .intro-text {
+    text-align: center;
+    font-size: 1.25rem;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .step {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  .step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+  }
+
+  .step h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  .step p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .cta-text {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+  }
+
+  .cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .content-section {
+      padding: 3rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    .intro-text {
+      font-size: 1.125rem;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>
